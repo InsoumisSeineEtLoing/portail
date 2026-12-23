@@ -1,15 +1,14 @@
 {
-  "id": "./",
+  "id": "/portail/",
   "name": "Portail des Insoumis·es Seine & Loing",
   "short_name": "Portail",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/portail/",
+  "scope": "/portail/",
   "display": "standalone",
   "background_color": "#B784D7",
   "theme_color": "#B784D7",
   "icons": [
-    { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
