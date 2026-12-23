@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Portail des Insoumis·es Seine &amp; Loing</title>
+  <meta name="theme-color" content="#B784D7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #B784D7;
+      color: #4b2369;
+    }
+
+    /* --- VUE ACCUEIL --- */
+    #homeView {
+      min-height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 36px 20px 44px;
+      text-align: center;
+    }
+    #homeView.hidden {
+      display: none;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+    header h1 {
+      margin: 0 0 16px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #4b2369;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* --- LISTE DE BOUTONS PILULES --- */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 64px;
+      padding: 10px 56px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #8b32cf 0%, #9b35d6 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(52, 3, 95, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .pill:active {
+      transform: scale(0.98);
+      box-shadow: 0 3px 10px rgba(52, 3, 95, 0.22);
+    }
+
+    .pill-icon {
+      position: absolute;
+      left: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .pill-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pill-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.25;
+    }
+    .pill-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .pill-trailing {
+      position: absolute;
+      right: 18px;
+      font-size: 1.1rem;
+      opacity: 0.75;
+    }
+
+    /* --- VUE APPLICATION INTÉGRÉE --- */
+    #appView {
+      display: none;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      background: #ffffff;
+    }
+    #appView.active {
+      display: flex;
+    }
+    .topbar {
+      height: 52px;
+      background: #34035f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .back-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .back-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .app-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0 10px;
+    }
+    .open-ext {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      opacity: 0.85;
+      padding: 6px 8px;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ACCUEIL DU PORTAIL -->
+  <div id="homeView">
+    <header>
+      <h1>Portail des Insoumis·es Seine &amp; Loing</h1>
+      <img src="logo.png" alt="Logo Insoumis·es Seine & Loing" class="logo" />
+    </header>
+
+    <div class="links">
+      <!-- QR Code -->
+      <button type="button" class="pill" data-title="QR Code" data-url="https://insoumisseineetloing.github.io/mon-qrcode/">
+        <span class="pill-icon" data-fallback="📱">
+          <img src="https://insoumisseineetloing.github.io/mon-qrcode/qrcode.png" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>QR Code</span>
+          <span class="pill-sub">Linktree &amp; partage</span>
+        </span>
+        <span class="pill-trailing">›</span>
+      </button>
+
+      <!-- SMS Militants -->
+      <button type="button" class="pill" data-title="SMS Militants" data-url="https://insoumisseineetloing.github.io/SMS-Militants/">
+        <span class="pill-icon" data-fallback="💬">
+          <img src="https://insoumisseineetloing.github.io/SMS-Militants/favicon.ico" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>SMS Militants</span>
+          <span class="pill-sub">Centralisation SMS</span>
+        </span>
+        <span class="pill-trailing">›</span>
+      </button>
+
+      <!-- Piqûre de rappel -->
+      <button type="button" class="pill" data-title="Piqûre de rappel" data-url="https://insoumisseineetloing.github.io/piqure-de-rappel/">
+        <span class="pill-icon" data-fallback="📰">
+          <img src="https://insoumisseineetloing.github.io/piqure-de-rappel/favicon.ico" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>Piqûre de rappel</span>
+          <span class="pill-sub">Le journal local</span>
+        </span>
+        <span class="pill-trailing">›</span>
+      </button>
+
+      <!-- Inventaire -->
+      <button type="button" class="pill" data-title="Inventaire" data-url="https://insoumisseineetloing.github.io/inventaire/">
+        <span class="pill-icon" data-fallback="📦">
+          <img src="https://insoumisseineetloing.github.io/inventaire/favicon.ico" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>Inventaire</span>
+          <span class="pill-sub">Matériel du GA</span>
+        </span>
+        <span class="pill-trailing">›</span>
+      </button>
+
+      <!-- Appli externe (remplacez l'URL et le texte si besoin) -->
+      <a class="pill" href="https://linktr.ee/insoumisud77" target="_blank" rel="noopener noreferrer">
+        <span class="pill-icon" data-fallback="🔗">
+          <img src="https://www.google.com/s2/favicons?domain=linktr.ee&sz=128" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>Linktree</span>
+          <span class="pill-sub">Lien externe</span>
+        </span>
+        <span class="pill-trailing">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- VUE APPLICATION INTÉGRÉE -->
+  <div id="appView">
+    <div class="topbar">
+      <button type="button" class="back-btn" id="backHomeBtn">← Accueil</button>
+      <div class="app-title" id="appTitle">Application</div>
+      <a class="open-ext" id="openExtLink" href="#" target="_blank" rel="noopener noreferrer" title="Ouvrir en plein écran">↗</a>
+    </div>
+    <iframe id="appFrame" src="about:blank" title="Application intégrée"></iframe>
+  </div>
+
+  <script>
+    const homeView = document.getElementById("homeView");
+    const appView = document.getElementById("appView");
+    const appFrame = document.getElementById("appFrame");
+    const appTitle = document.getElementById("appTitle");
+    const openExtLink = document.getElementById("openExtLink");
+    const backHomeBtn = document.getElementById("backHomeBtn");
+
+    function openApp(title, url) {
+      appTitle.textContent = title;
+      openExtLink.href = url;
+      appFrame.src = url;
+      homeView.classList.add("hidden");
+      appView.classList.add("active");
+      history.pushState({ view: "app" }, "", "#app");
+    }
+
+    function goHome(fromPopState = false) {
+      appView.classList.remove("active");
+      homeView.classList.remove("hidden");
+      appFrame.src = "about:blank";
+      if (!fromPopState && location.hash === "#app") {
+        history.back();
+      }
+    }
+
+    document.querySelectorAll("button.pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openApp(btn.dataset.title, btn.dataset.url);
+      });
+    });
+
+    backHomeBtn.addEventListener("click", () => goHome(false));
+
+    window.addEventListener("popstate", () => {
+      if (appView.classList.contains("active")) {
+        goHome(true);
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+</body>
+</html>
