@@ -1,4 +1,4 @@
-const CACHE_NAME = "portail-v4";
+const CACHE_NAME = "portail-v6";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./logo.png"];
 
 self.addEventListener("install", (event) => {
