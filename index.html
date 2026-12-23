@@ -144,3 +144,396 @@
     }
 
     .pill-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.25;
+    }
+    .pill-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .pill-trailing {
+      position: absolute;
+      right: 18px;
+      font-size: 1.15rem;
+      opacity: 0.8;
+    }
+
+    /* --- VUE APPLICATION INTÉGRÉE --- */
+    #appView {
+      display: none;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      background: #ffffff;
+    }
+    #appView.active {
+      display: flex;
+    }
+    .topbar {
+      height: 52px;
+      background: #34035f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .back-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .back-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .app-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0 10px;
+    }
+    .open-ext {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      opacity: 0.85;
+      padding: 6px 8px;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    /* --- MODALE PARTAGE --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 8, 36, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      color: #1c1926;
+      border-radius: 26px;
+      padding: 26px 22px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+    .modal h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .modal .subtitle {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: #5b556b;
+      line-height: 1.35;
+    }
+    .qr-box {
+      background: #f5f6fa;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-box img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 12px;
+    }
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .copy-row input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid #d9d5e6;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.88rem;
+      color: #3a3449;
+      background: #ffffff;
+    }
+    .copy-btn {
+      border: none;
+      border-radius: 12px;
+      background: #1b1b26;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .native-share-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #8b32cf 0%, #9b35d6 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 16px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .close-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #4f495e;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .copy-feedback {
+      min-height: 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #6b21a8;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ACCUEIL DU PORTAIL -->
+  <div id="homeView">
+    <div class="top-actions">
+      <button type="button" class="share-top-btn" id="openShareModalBtn" aria-label="Partager l'application">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+      </button>
+    </div>
+
+    <header>
+      <h1>Portail des Insoumis·es Seine &amp; Loing</h1>
+      <div class="logo-frame">
+        <img src="logo.png" alt="Logo Insoumis·es Seine & Loing" class="logo" />
+      </div>
+    </header>
+
+    <div class="links">
+      <!-- 1. Inventaire -->
+      <button type="button" class="pill" data-title="Inventaire" data-url="https://insoumisseineetloing.github.io/inventaire/">
+        <span class="pill-icon" data-fallback="📦">
+          <img src="https://insoumisseineetloing.github.io/inventaire/icon.png" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>Inventaire</span>
+          <span class="pill-sub">Matériel du GA</span>
+        </span>
+        <span class="pill-trailing">›</span>
+      </button>
+
+      <!-- 2. jlm2027 -->
+      <button type="button" class="pill" data-title="jlm2027" data-url="https://jlm2027.info/">
+        <span class="pill-icon" data-fallback="✊">
+          <img src="https://www.google.com/s2/favicons?domain=jlm2027.info&sz=128" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>jlm2027</span>
+          <span class="pill-sub">agenda et collage</span>
+        </span>
+        <span class="pill-trailing">›</span>
+      </button>
+
+      <!-- 3. Linktree (ex QR Code) -->
+      <button type="button" class="pill" data-title="Linktree" data-url="https://insoumisseineetloing.github.io/mon-qrcode/">
+        <span class="pill-icon" data-fallback="🌳">
+          <img src="https://www.google.com/s2/favicons?domain=linktr.ee&sz=128" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>Linktree</span>
+          <span class="pill-sub">QR Code &amp; partage</span>
+        </span>
+        <span class="pill-trailing">›</span>
+      </button>
+
+      <!-- 4. SMS Militants -->
+      <button type="button" class="pill" data-title="SMS Militants" data-url="https://insoumisseineetloing.github.io/SMS-Militants/">
+        <span class="pill-icon" data-fallback="💬">
+          <img src="https://insoumisseineetloing.github.io/SMS-Militants/icon.png" alt="" onerror="this.remove(); this.parentElement.textContent=this.parentElement.dataset.fallback;" />
+        </span>
+        <span class="pill-text">
+          <span>SMS Militants</span>
+          <span class="pill-sub">Centralisation SMS</span>
+        </span>
+        <span class="pill-trailing">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- VUE APPLICATION INTÉGRÉE -->
+  <div id="appView">
+    <div class="topbar">
+      <button type="button" class="back-btn" id="backHomeBtn">← Accueil</button>
+      <div class="app-title" id="appTitle">Application</div>
+      <a class="open-ext" id="openExtLink" href="#" target="_blank" rel="noopener noreferrer" title="Ouvrir en plein écran">↗</a>
+    </div>
+    <iframe id="appFrame" src="about:blank" title="Application intégrée"></iframe>
+  </div>
+
+  <!-- MODALE PARTAGER L'APPLICATION -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal">
+      <h2 id="shareTitle">Partager l'application</h2>
+      <p class="subtitle">Scanne le QR code ou copie le lien pour transmettre l'accès.</p>
+
+      <div class="qr-box">
+        <img
+          id="portalQrImg"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Finsoumisseineetloing.github.io%2Fportail%2F"
+          alt="QR code du portail"
+          onerror="this.src='https://insoumisseineetloing.github.io/mon-qrcode/qrcode.png';"
+        />
+      </div>
+
+      <div class="copy-row">
+        <input type="text" id="portalUrlInput" value="https://insoumisseineetloing.github.io/portail/" readonly />
+        <button type="button" class="copy-btn" id="copyPortalBtn">Copier</button>
+      </div>
+      <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+
+      <button type="button" class="native-share-btn" id="nativeShareBtn">Partager via le téléphone</button>
+      <button type="button" class="close-btn" id="closeShareModalBtn">Fermer</button>
+    </div>
+  </div>
+
+  <script>
+    const PORTAL_URL = "https://insoumisseineetloing.github.io/portail/";
+    const homeView = document.getElementById("homeView");
+    const appView = document.getElementById("appView");
+    const appFrame = document.getElementById("appFrame");
+    const appTitle = document.getElementById("appTitle");
+    const openExtLink = document.getElementById("openExtLink");
+    const backHomeBtn = document.getElementById("backHomeBtn");
+
+    const shareModal = document.getElementById("shareModal");
+    const openShareModalBtn = document.getElementById("openShareModalBtn");
+    const closeShareModalBtn = document.getElementById("closeShareModalBtn");
+    const copyPortalBtn = document.getElementById("copyPortalBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    const nativeShareBtn = document.getElementById("nativeShareBtn");
+
+    function openApp(title, url) {
+      appTitle.textContent = title;
+      openExtLink.href = url;
+      appFrame.src = url;
+      homeView.classList.add("hidden");
+      appView.classList.add("active");
+      history.pushState({ view: "app" }, "", "#app");
+    }
+
+    function goHome(fromPopState = false) {
+      appView.classList.remove("active");
+      homeView.classList.remove("hidden");
+      appFrame.src = "about:blank";
+      if (!fromPopState && location.hash === "#app") {
+        history.back();
+      }
+    }
+
+    document.querySelectorAll("button.pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openApp(btn.dataset.title, btn.dataset.url);
+      });
+    });
+
+    backHomeBtn.addEventListener("click", () => goHome(false));
+
+    window.addEventListener("popstate", () => {
+      if (appView.classList.contains("active")) {
+        goHome(true);
+      }
+    });
+
+    // Modale de partage
+    openShareModalBtn.addEventListener("click", () => {
+      copyFeedback.textContent = "";
+      shareModal.classList.add("open");
+    });
+
+    closeShareModalBtn.addEventListener("click", () => {
+      shareModal.classList.remove("open");
+    });
+
+    shareModal.addEventListener("click", (e) => {
+      if (e.target === shareModal) {
+        shareModal.classList.remove("open");
+      }
+    });
+
+    copyPortalBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PORTAL_URL);
+        copyFeedback.textContent = "Lien copié !";
+      } catch (err) {
+        const input = document.getElementById("portalUrlInput");
+        input.select();
+        document.execCommand("copy");
+        copyFeedback.textContent = "Lien copié !";
+      }
+    });
+
+    nativeShareBtn.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Portail des Insoumis·es Seine & Loing",
+            url: PORTAL_URL
+          });
+        } catch (err) {
+          // Annulation utilisateur
+        }
+      } else {
+        copyPortalBtn.click();
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+</body>
+</html>
