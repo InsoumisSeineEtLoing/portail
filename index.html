@@ -22,6 +22,7 @@
       color: #4b2369;
     }
 
+    /* --- VUE ACCUEIL --- */
     #homeView {
       position: relative;
       min-height: 100dvh;
@@ -82,6 +83,7 @@
       display: block;
     }
 
+    /* --- LISTE DE BOUTONS PILULES --- */
     .links {
       display: flex;
       flex-direction: column;
@@ -130,9 +132,9 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
     .pill-icon img {
-      width: 72%;
-      height: 72%;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
@@ -155,7 +157,7 @@
       opacity: 0.85;
     }
 
-    /* Vue intégrée */
+    /* --- VUE APPLICATION INTÉGRÉE --- */
     #appView {
       display: none;
       flex-direction: column;
@@ -173,6 +175,7 @@
       justify-content: space-between;
       padding: 0 12px;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
     .back-btn {
       background: rgba(255, 255, 255, 0.18);
@@ -184,6 +187,7 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
+    .back-btn:active { background: rgba(255, 255, 255, 0.3); }
     .app-title {
       font-weight: 600;
       font-size: 0.95rem;
@@ -206,7 +210,7 @@
       background: #ffffff;
     }
 
-    /* Modale partage */
+    /* --- MODALE PARTAGE --- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -229,7 +233,7 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
     }
     .modal h2 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; }
-    .modal .subtitle { margin: 0 0 18px; font-size: 0.92rem; color: #5b556b; }
+    .modal .subtitle { margin: 0 0 18px; font-size: 0.92rem; color: #5b556b; line-height: 1.35; }
     .qr-box {
       background: #f5f6fa;
       border-radius: 18px;
@@ -255,6 +259,7 @@
       padding: 11px 12px;
       font-size: 0.88rem;
       color: #3a3449;
+      background: #ffffff;
     }
     .copy-btn {
       border: none;
@@ -262,8 +267,10 @@
       background: #1b1b26;
       color: #ffffff;
       font-weight: 700;
+      font-size: 0.9rem;
       padding: 0 14px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .native-share-btn {
       width: 100%;
@@ -283,10 +290,11 @@
       background: transparent;
       color: #4f495e;
       font-weight: 700;
+      font-size: 0.95rem;
       padding: 10px;
       cursor: pointer;
     }
-    .copy-feedback { min-height: 18px; font-size: 0.82rem; font-weight: 600; color: #6b21a8; }
+    .copy-feedback { min-height: 18px; font-size: 0.82rem; font-weight: 600; color: #6b21a8; margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -314,7 +322,9 @@
     <div class="links">
       <!-- 1. Inventaire -->
       <button type="button" class="pill" data-title="Inventaire" data-url="https://insoumisseineetloing.github.io/inventaire/">
-        <span class="pill-icon" aria-hidden="true">📦</span>
+        <span class="pill-icon">
+          <img src="https://insoumisseineetloing.github.io/inventaire/app-icon.png" alt="Inventaire" onerror="this.remove(); this.parentElement.textContent='📦';" />
+        </span>
         <span class="pill-text">
           <span>Inventaire</span>
           <span class="pill-sub">Matériel du GA</span>
@@ -322,20 +332,22 @@
         <span class="pill-trailing">›</span>
       </button>
 
-      <!-- 2. Collage & Agenda (ouverture externe car iframe bloqué) -->
-      <a class="pill" href="https://jlm2027.info/" target="_blank" rel="noopener noreferrer">
-        <span class="pill-icon" aria-hidden="true">🗓️</span>
+      <!-- 2. Collage & Agenda (en mode intégré dans le portail) -->
+      <button type="button" class="pill" data-title="Collage & Agenda" data-url="https://jlm2027.info/">
+        <span class="pill-icon">
+          <img src="https://jlm2027.info/favicon.ico" alt="jlm2027" onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=jlm2027.info&sz=128';" />
+        </span>
         <span class="pill-text">
           <span>Collage &amp; Agenda</span>
           <span class="pill-sub">jlm2027.info</span>
         </span>
-        <span class="pill-trailing">↗</span>
-      </a>
+        <span class="pill-trailing">›</span>
+      </button>
 
       <!-- 3. Linktree -->
       <button type="button" class="pill" data-title="Linktree" data-url="https://insoumisseineetloing.github.io/mon-qrcode/">
-        <span class="pill-icon" aria-hidden="true">
-          <img src="https://www.google.com/s2/favicons?domain=linktr.ee&sz=128" alt="" onerror="this.remove(); this.parentElement.textContent='🌳';" />
+        <span class="pill-icon">
+          <img src="https://www.google.com/s2/favicons?domain=linktr.ee&sz=128" alt="Linktree" onerror="this.remove(); this.parentElement.textContent='🌳';" />
         </span>
         <span class="pill-text">
           <span>Linktree</span>
@@ -346,7 +358,9 @@
 
       <!-- 4. SMS Militants -->
       <button type="button" class="pill" data-title="SMS Militants" data-url="https://insoumisseineetloing.github.io/SMS-Militants/">
-        <span class="pill-icon" aria-hidden="true">💬</span>
+        <span class="pill-icon">
+          <img src="https://insoumisseineetloing.github.io/SMS-Militants/app-icon.png" alt="SMS Militants" onerror="this.remove(); this.parentElement.textContent='💬';" />
+        </span>
         <span class="pill-text">
           <span>SMS Militants</span>
           <span class="pill-sub">Centralisation SMS</span>
