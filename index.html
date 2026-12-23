@@ -28,7 +28,7 @@
       min-height: 100dvh;
       max-width: 520px;
       margin: 0 auto;
-      padding: 24px 20px 44px;
+      padding: 20px 20px 44px;
       text-align: center;
     }
     #homeView.hidden { display: none; }
@@ -36,15 +36,15 @@
     .top-actions {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
     .share-top-btn {
       width: 44px;
       height: 44px;
       border: none;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-      color: #34035f;
+      background: rgba(52, 3, 95, 0.18);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -53,34 +53,32 @@
     }
     .share-top-btn:active { transform: scale(0.95); }
 
-    header { margin-bottom: 30px; }
+    header { margin-bottom: 28px; }
     header h1 {
-      margin: 0 0 18px;
+      margin: 0 0 20px;
       font-size: 1.5rem;
       font-weight: 800;
-      color: #4b2369;
+      color: #34035f;
       letter-spacing: -0.02em;
       line-height: 1.2;
     }
 
-    .logo-frame {
-      width: 176px;
-      height: 176px;
-      aspect-ratio: 1 / 1;
+    /* Logo centré et bien mis en avant */
+    .logo-wrap {
+      width: 220px;
+      max-width: 72vw;
       margin: 0 auto;
-      padding: 12px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
     .logo {
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 190px;
       object-fit: contain;
       display: block;
+      filter: drop-shadow(0 8px 18px rgba(52, 3, 95, 0.22));
     }
 
     /* --- LISTE DE BOUTONS PILULES --- */
@@ -114,14 +112,16 @@
       box-shadow: 0 3px 10px rgba(52, 3, 95, 0.22);
     }
 
+    /* Fond violet sur les favicons comme la référence */
     .pill-icon {
       position: absolute;
       left: 10px;
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      background: #ffffff;
-      color: #34035f;
+      background: #4b2369;
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -129,13 +129,17 @@
       flex-shrink: 0;
       font-size: 1.25rem;
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 8px rgba(25, 3, 48, 0.28);
     }
     .pill-icon img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+    .pill-icon svg {
+      width: 24px;
+      height: 24px;
     }
 
     .pill-text {
@@ -147,14 +151,14 @@
     .pill-sub {
       font-size: 0.78rem;
       font-weight: 500;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 2px;
     }
     .pill-trailing {
       position: absolute;
       right: 18px;
       font-size: 1.15rem;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     /* --- VUE APPLICATION INTÉGRÉE --- */
@@ -314,7 +318,7 @@
 
     <header>
       <h1>Portail des Insoumis·es Seine &amp; Loing</h1>
-      <div class="logo-frame">
+      <div class="logo-wrap">
         <img src="logo.png" alt="Logo Insoumis·es Seine &amp; Loing" class="logo" />
       </div>
     </header>
@@ -332,17 +336,20 @@
         <span class="pill-trailing">›</span>
       </button>
 
-      <!-- 2. Collage & Agenda (en mode intégré dans le portail) -->
-      <button type="button" class="pill" data-title="Collage & Agenda" data-url="https://jlm2027.info/">
-        <span class="pill-icon">
-          <img src="https://jlm2027.info/favicon.ico" alt="jlm2027" onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=jlm2027.info&sz=128';" />
+      <!-- 2. Collage & Agenda (lien externe car jlm2027.info bloque l'iframe) -->
+      <a class="pill" href="https://jlm2027.info/" target="_blank" rel="noopener noreferrer">
+        <span class="pill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"></path>
+            <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"></path>
+          </svg>
         </span>
         <span class="pill-text">
           <span>Collage &amp; Agenda</span>
           <span class="pill-sub">jlm2027.info</span>
         </span>
-        <span class="pill-trailing">›</span>
-      </button>
+        <span class="pill-trailing">↗</span>
+      </a>
 
       <!-- 3. Linktree -->
       <button type="button" class="pill" data-title="Linktree" data-url="https://insoumisseineetloing.github.io/mon-qrcode/">
